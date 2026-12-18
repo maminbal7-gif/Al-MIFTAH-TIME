@@ -1,0 +1,27 @@
+name: al_miftah_time
+description: المفتاح ٹائم — نماز، اوقات، قبلہ، مساجد، کتب خانہ اور ٹریکرز
+publish_to: 'none'
+version: 2.0.0+2
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  adhan: ^2.0.0-nullsafety.2
+  dio: ^5.7.0
+  file_picker: ^8.1.4
+  path_provider: ^2.1.4
+  open_filex: ^4.5.0
+  shared_preferences: ^2.3.3
+  geolocator: ^13.0.1
+  geocoding: ^3.0.0
+  flutter_local_notifications: ^17.2.3
+  timezone: ^0.9.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
