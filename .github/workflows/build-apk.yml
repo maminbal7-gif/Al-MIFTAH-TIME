@@ -1,0 +1,41 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.0'
+          channel: 'stable'
+      - name: Ensure Flutter Android & lib structure
+        run: |
+          flutter create --org com.almiftah.time --project-name al_miftah_time .
+          mkdir -p lib/services lib/widgets
+          [ -f main.dart ] && mv main.dart lib/main.dart || true
+          [ -f global_location_service.dart ] && mv global_location_service.dart lib/services/global_location_service.dart || true
+          [ -f live_ticker_bar.dart ] && mv live_ticker_bar.dart lib/widgets/live_ticker_bar.dart || true
+          [ -f mosque_selector_card.dart ] && mv mosque_selector_card.dart lib/widgets/mosque_selector_card.dart || true
+          mkdir -p android/app/src/main/res/layout android/app/src/main/res/xml android/app/src/main/kotlin/com/almiftah/time
+          [ -f al_miftah_widget.xml ] && mv al_miftah_widget.xml android/app/src/main/res/layout/al_miftah_widget.xml || true
+          [ -f al_miftah_widget_info.xml ] && mv al_miftah_widget_info.xml android/app/src/main/res/xml/al_miftah_widget_info.xml || true
+          [ -f AlMiftahWidgetProvider.kt ] && mv AlMiftahWidgetProvider.kt android/app/src/main/kotlin/com/almiftah/time/AlMiftahWidgetProvider.kt || true
+      - name: Install dependencies
+        run: flutter pub get
+      - name: Build Release APK
+        run: flutter build apk --release
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: al-miftah-time-v2-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
